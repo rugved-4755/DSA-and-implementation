@@ -13,9 +13,9 @@ void print_stack(stack<int>st,int n)
 
 }
 
-void insert_at_bottom(stack<int>&s,int n,int element,int count)
+void insert_at_bottom(stack<int>&s,int element)
 {
-    if(count==n)
+    if(s.empty())
     {
         s.push(element);
         return;
@@ -23,7 +23,7 @@ void insert_at_bottom(stack<int>&s,int n,int element,int count)
 
     int t=s.top();
     s.pop();
-    insert_at_bottom(s,n,element,++count);
+    insert_at_bottom(s,element);
     s.push(t);
 }
 
@@ -45,7 +45,7 @@ int main()
     cin>>element;
     cout<<"Initial stack: ";
     print_stack(s,n);
-    insert_at_bottom(s,n,element,0);
+    insert_at_bottom(s,element);
     cout<<"\nFinal stack: ";
     print_stack(s,n+1);
 }
