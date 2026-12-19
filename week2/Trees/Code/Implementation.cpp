@@ -56,7 +56,10 @@ void levelordertraversal(Node* root)
 {
     queue<Node*>q;
     q.push(root);
-    q.push(NULL);    //seperator
+    if(root!=NULL)
+    {
+        q.push(NULL);    //seperator
+    }
     while(!q.empty())
     {
         Node *temp=q.front();
@@ -85,6 +88,52 @@ void levelordertraversal(Node* root)
         }
         
     }
+}
+
+void buildfromlevelorder(Node* &root)
+{
+    queue<Node*>q;
+    cout<<"Enter the data for the root: ";
+    int d;
+    cin>>d;
+    if(d==-1)
+    {
+        root=NULL;
+    }
+    else
+    {
+        root=new Node(d);
+        q.push(root);
+        while(!q.empty())
+        {   Node*temp=q.front();
+            q.pop();
+            cout<<"\nEnter the left of "<<temp->data<<": ";
+            cin>>d;
+            if(d!=-1)
+            {
+                temp->left=new Node(d);
+                q.push(temp->left);
+            }
+            else
+            {
+                temp->left=NULL;
+            }
+            cout<<"\nEnter the right of"<<temp->data<<": ";
+            cin>>d;
+            if(d!=-1)
+            {
+                temp->right=new Node(d);
+                q.push(temp->right);
+            }
+            else
+            {
+                temp->right=NULL;
+            }
+
+        }
+    }
+    
+
 }
 
 void inordertraversal(Node* root)
@@ -123,15 +172,17 @@ void postordertraversal(Node *root)
 int main()
 {
     Node* root=NULL;
-    root=buildtree(root);
-    cout<<endl<<"Printing level order traversal:\n";
+    // root=buildtree(root);
+    // cout<<endl<<"Printing level order traversal:\n";
+    // levelordertraversal(root);
+    // cout<<"\nin order traversal: ";
+    // inordertraversal(root);
+    // cout<<"\npre order traversal: ";
+    // preordertraversal(root);
+    // cout<<"\npost order traversal: ";
+    // postordertraversal(root);
+    buildfromlevelorder(root);
     levelordertraversal(root);
-    cout<<"\nin order traversal: ";
-    inordertraversal(root);
-    cout<<"\npre order traversal: ";
-    preordertraversal(root);
-    cout<<"\npost order traversal: ";
-    postordertraversal(root);
     
 
 }                                    
