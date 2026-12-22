@@ -54,12 +54,11 @@ void InsertAtMiddle(Node* &head,int d,int a)
 
 void print_LL(Node*head)
 {
-    while(head->next!=NULL)
+    while(head!=NULL)
     {
         cout<<head->data<<" ";
         head=head->next;
     }
-    cout<<head->data;
 }
 
 void deleteNode(Node* &head,int position)
