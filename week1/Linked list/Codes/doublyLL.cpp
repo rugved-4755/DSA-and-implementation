@@ -75,6 +75,15 @@ void delete_node(Node*&head,int position)
 {
     if(position==1)
     {
+	if(head->next==head)
+	{
+	   Node*temp=head; 
+	   temp->next=NULL;
+	   head=NULL;
+	   delete temp;
+	    
+	}
+
         Node *temp=head;
         head=head->next;
         head->prev=NULL;
@@ -94,6 +103,8 @@ void delete_node(Node*&head,int position)
         }
         curr->prev=NULL;
         temp->next=curr->next;
+	if(curr->next)
+	curr->next->prev=temp;
         curr->next=NULL;
         delete curr;
     }
